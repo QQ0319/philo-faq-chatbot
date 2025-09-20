@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"/>
+  <title>哲學系 FAQ Chatbot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Comic Neue", "Noto Sans TC", sans-serif;
+      background: linear-gradient(180deg, #dceefb, #fdfdfd);
+      background-attachment: fixed;
+    }
+    #chatbox {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #ffffffcc;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      backdrop-filter: blur(6px);
+    }
+    #messages {
+      height: 400px;
+      overflow-y: auto;
+      padding: 10px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/8/8f/Scandinavian_forest_pattern.svg');
+      background-size: 120px;
+      border-radius: 15px;
+    }
+    .message {
+      margin: 10px 0;
+      display: flex;
+      align-items: flex-end;
+    }
+    .user {
+      justify-content: flex-end;
+    }
+    .user .bubble {
+      background: #b3d4fc;
+      color: #083c74;
+      border-radius: 20px 20px 4px 20px;
+      padding: 10px 14px;
+      max-width: 70%;
+    }
+    .bot .bubble {
+      background: #fff7ec;
+      color: #4b3d2a;
+      border-radius: 20px 20px 20px 4px;
+      padding: 10px 14px;
+      max-width: 70%;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/3/3e/Fox_simple_icon.svg');
+      background-repeat: no-repeat;
+      background-size: 30px;
+      background-position: 8px bottom;
+      padding-left: 46px;
+    }
+    #input-area {
+      display: flex;
+      margin-top: 12px;
+    }
+    #user-input {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #90caf9;
+      border-radius: 20px;
+    }
+    #send-btn {
+      margin-left: 8px;
+      background: #60a5fa;
+      border: none;
+      color: white;
+      border-radius: 20px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    #send-btn:hover {
+      background: #3b82f6;
+    }
+  </style>
+</head>
+<body>
+  <div id="chatbox">
+    <h2 style="text-align:center;">🌿 哲學系 FAQ Chatbot</h2>
+    <div id="messages"></div>
+    <div id="input-area">
+      <input type="text" id="user-input" placeholder="輸入問題（例如：必修課程有哪些？）"/>
+      <button id="send-btn">送出</button>
+    </div>
+  </div>
+
+<script>
+const qaList = [
+  {q:"哲學系有哪些入學管道？", a:"大學部招生包含學測申請入學、繁星推薦、指考分發、轉系與轉學考；研究所則有甄試入學與考試入學兩種管道。"},
+  {q:"哲學系的必修課程有哪些？", a:"哲學導論、邏輯學、倫理學、形上學、知識論、西洋哲學史、東方哲學史等。"},
+  {q:"轉系或輔系的條件是什麼？", a:"需要修習過指定課程並達到一定成績，詳細規定依當年度教務處公告。"},
+  {q:"博士班有哪些組別？", a:"博士班分為甲組（東方哲學）與乙組（西方哲學），需準備研究計畫、碩士論文或代表作等資料。"},
+  {q:"學士班畢業需要多少學分？", a:"哲學系學士班畢業應修滿 128 學分，其中系必修約 60 學分，其餘為選修與通識。"},
+];
+
+const messages = document.getElementById("messages");
+const input = document.getElementById("user-input");
+const sendBtn = document.getElementById("send-btn");
+
+function addMessage(sender,text){
+  const msg=document.createElement("div");
+  msg.className="message "+sender;
+  const bubble=document.createElement("div");
+  bubble.className="bubble";
+  bubble.innerHTML=text;
+  msg.appendChild(bubble);
+  messages.appendChild(msg);
+  messages.scrollTop=messages.scrollHeight;
+}
+
+function botReply(userText){
+  const found=qaList.find(item=>userText.includes(item.q.slice(0,3)));
+  if(found) return found.a;
+  return "抱歉，我只能回答哲學系修業課程與招生入學相關的問題。";
+}
+
+sendBtn.addEventListener("click",()=>{
+  const text=input.value.trim();
+  if(!text) return;
+  addMessage("user",text);
+  setTimeout(()=>{
+    addMessage("bot",botReply(text));
+  },500);
+  input.value="";
+});
+</script>
+</body>
+</html>
